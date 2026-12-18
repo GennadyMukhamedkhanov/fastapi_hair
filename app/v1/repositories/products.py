@@ -55,7 +55,7 @@ class ProductRepository(CommonRepository):
 
         return product_with_tone
 
-    async def update_product(self, session: AsyncSession, product_id: int, data: ProductUpdateSchema) -> HairProduct:
+    async def update_product(self, session: AsyncSession, product_id: int, data: ProductUpdateSchema, is_target: bool) -> HairProduct:
         """ Обновление товара с пересчетом средней цены при добавлении"""
 
         product = await get_product_or_404(session, product_id)
@@ -74,7 +74,7 @@ class ProductRepository(CommonRepository):
         new_purchase_price_per_100g = update_data.get('purchase_price_per_100g')
 
         # Todo === ГЛАВНАЯ ПРОВЕРКА: запрет уменьшения остатка ===
-        if new_stock_grams is not None and new_stock_grams < old_stock_grams:
+        if new_stock_grams is not None and new_stock_grams < old_stock_grams and is_target is False:
             raise HTTPException(
                 status_code=409,
                 detail=(
