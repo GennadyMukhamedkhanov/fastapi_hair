@@ -115,6 +115,7 @@ async def get_product(
 
 @router.patch("/{product_id}")
 async def update_product(
+        request: Request,
         product: ProductOutSchema = Depends(update_product_services)
 ):
     return {
