@@ -1,4 +1,5 @@
 # from app.v1.repositories.orders import OrderRepository
+from app.v1.repositories.new_purchases import NewPurchasesRepository
 from app.v1.repositories.orders import OrderRepository
 from app.v1.repositories.products import ProductRepository
 
@@ -33,6 +34,8 @@ async def get_user_repository() -> UserRepository:
 async def get_wallet_repository() -> WalletRepository:
     return WalletRepository()
 
+async def get_new_purchases_repository() -> NewPurchasesRepository:
+    return NewPurchasesRepository()
 
 async def get_transaction_repository() -> TransactionRepository:
     return TransactionRepository()
