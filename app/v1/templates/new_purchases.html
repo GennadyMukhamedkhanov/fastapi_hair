@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новые закупки</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/new_purchases.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>Новые закупки</h1>
+            <p class="subtitle">Товары, отсортированные по остатку (меньший — первый)</p>
+        </header>
+
+        {% if new_purchases %}
+        <div class="table-wrapper">
+            <table class="purchases-table">
+                <thead>
+                    <tr>
+                        <th>Тон</th>
+                        <th>Длина (см)</th>
+                        <th>Остаток (г)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in new_purchases %}
+                    <tr class="{% if product.stock_grams == 0 %}row-empty{% elif product.stock_grams < 100 %}row-low{% endif %}">
+                        <td class="cell-tone">
+                            {% if product.tone.photo_url %}
+                            <img
+                                src="{{ product.tone.photo_url }}"
+                                alt="Тон {{ product.tone.tone }}"
+                                class="tone-photo"
+                            >
+                            {% endif %}
+                            <span class="tone-code">{{ product.tone.tone }}</span>
+                        </td>
+                        <td class="cell-length">{{ product.length_cm }}</td>
+                        <td class="cell-stock">
+                            <span class="stock-badge">{{ product.stock_grams }}</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>Новых закупок пока нет</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
